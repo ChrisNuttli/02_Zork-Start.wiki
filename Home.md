@@ -21,6 +21,7 @@ If the time limit runs out before the player can retrieve the contents of the sa
 ## Class Diagram
 
 ```plantuml
+@startuml
 Abstract Collectable
 Abstract Note
 Abstract Item
@@ -129,4 +130,5 @@ Command -- Furniture
 Command -- Item
 Command -- Player
 Command -- Game
+@enduml
 ```
