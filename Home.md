@@ -20,4 +20,113 @@ If the time limit runs out before the player can retrieve the contents of the sa
 
 ## Class Diagram
 
-TODO: Add Class Diagram
+```plantuml
+Abstract Collectable
+Abstract Note
+Abstract Item
+Abstract Room
+Abstract Furniture
+
+Class Game
+Class House
+Class Command
+Class CommandWords
+Class Parser
+Class Player
+
+Class Backpack
+Class CombinationLockNote
+Class Crowbar
+Class Flashlight
+Class ItemLocationNote
+Class Key
+Class Knife
+Class LockpickSet
+Class TimeExtendNote
+
+Class Bed
+Class Chair
+Class Cupboard
+Class Door
+Class Fridge
+Class Safe
+Class Sink
+Class Table
+Class Toilet
+Class Wardrobe
+Class WashingMachine
+Class Winerack
+
+Class Attic
+Class Basement
+Class Bathroom
+Class Bedroom
+Class Cellar
+Class DiningRoom
+Class FrontYard
+Class Kitchen
+Class LivingRoom
+Class Office
+
+House *-- Room
+
+Room <|-- Attic
+Room <|-- Basement
+Room <|-- Bathroom
+Room <|-- Bedroom
+Room <|-- Cellar
+Room <|-- DiningRoom
+Room <|-- FrontYard
+Room <|-- Kitchen
+Room <|-- LivingRoom
+Room <|-- Office
+
+Furniture <|-- Bed
+Furniture <|-- Chair
+Furniture <|-- Cupboard
+Furniture <|-- Door
+Furniture <|-- Fridge
+Furniture <|-- Safe
+Furniture <|-- Sink
+Furniture <|-- Table
+Furniture <|-- Toilet
+Furniture <|-- Wardrobe
+Furniture <|-- WashingMachine
+Furniture <|-- Winerack
+
+Collectable <|-- Note
+Collectable <|-- Item
+
+Item <|-- Backpack
+Item <|-- Crowbar
+Item <|-- Flashlight
+Item <|-- Key
+Item <|-- Knife
+Item <|-- LockpickSet
+
+Note <|-- ItemLocationNote
+Note <|-- CombinationLockNote
+Note <|-- TimeExtendNote
+
+Room *-- Door
+Room o-- Furniture
+Furniture o-- Collectable
+
+Game *-- Parser
+Parser -- Command
+Command *-- CommandWords
+Game *-- House
+Game *-- Player
+Room o-- Player
+Player o-- Collectable
+
+Item -- ItemLocationNote
+Safe -- CombinationLockNote
+Safe -- Key
+
+Command -- Room
+Command -- Furniture
+Command -- Item
+Command -- Player
+Command -- Game
+```
