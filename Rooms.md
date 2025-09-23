@@ -3,121 +3,207 @@ Each room also has a predefined pool of furniture that can be found within. Furn
 and is used to interact with, potentially using an item in order to finding an item or note.
 
 ## Room Generation
+
 The Layout of each house will be generated semi-randomly at the start of a game, including the room position and rotation, \
 and which items/notes can be found within each room. \
 Which items/notes **can** be found in what room is predetermined, but the actually generated items/notes are determined randomly.
 
-## Door-Arrangements
-The Doors can be arranged in the following ways: \
-- Dead-End (1 Door)
-- Corner (2 Doors)
-- Straight (2 Doors) 
-- T-Junction (3 Doors)
-- Cross-Junction (4 Doors)
+## Floorplan
 
-The rooms can be rotated in any way, so each wall of a room can potentially have a door.
+![Floorplan](./Raum%20Skizzen-Connections.png)
 
 TODO: Add Furniture to each room
 
 ## Room List
 
-**Cellar** \
+### Front Yard (Starting Room)
+
+Shape: Dead-End \
+Items: 0 \
+Notes: 0
+
+Possible Connections:
+* North:
+  + [Corridor](#corridor)
+  + [Kitchen](#kitchen)
+
+### Cellar
+
 Shape: Dead-End \
 Items: 1-2 \
 Notes: 0
 
-Item-Pool:
-- Key
-- Backpack
-- Flashlight
-- Crowbar
+Possible Connections:
+* North:
+  + [Corridor](#corridor)
+  + [Kitchen](#kitchen)
 
-**Kitchen** \
+Item-Pool:
+* Key
+* Backpack
+* Flashlight
+* Crowbar
+
+### Kitchen
+
 Shape: T-Shaped \
 Items: 0-1 \
 Notes: 0
 
-Item-Pool:
-- Knife
-- Flashlight
+Possible Connections: \
+* East:
+  + [Dining Room](#dining-room)
+  + [Living Room](#living-room)
+* South:
+  + [Front Yard](#front-yard-starting-room)
+  + [Cellar](#cellar)
+  + [Corridor](#corridor)
+* West:
+  + [Corridor](#corridor)
+  + [Basement](#basement)
 
-**Attic** \
+Item-Pool:
+* Knife
+* Flashlight
+
+### Attic
+
 Shape: Dead-End \
 Items: 1-3 \
 Notes: 0-1
 
+Possible Connections:
+* South:
+  + [Corridor](#corridor)
+  + [Living Room](#living-room)
+
 Item-Pool:
-- Flashlight
-- Crowbar
-- Backpack
-- Lock pick set
+* Flashlight
+* Crowbar
+* Backpack
+* Lock pick set
 
-Note-Pool:
+### Bathroom
 
-
-**Bathroom** \
 Shape: Dead-End \
 Items: 0-1 \
 Notes: 1-3
 
+Possible Connections:
+* West:
+  + [Living Room](#living-room)
+  + [Bedroom](#bedroom)
+  + [Corridor](#corridor)
+
 Item-Pool:
-- Key
+* Key
 
-Note-Pool:
+### Bedroom
 
-**Bedroom** \
 Shape: Corner \
 Items: 0-1 \
 Notes: 1
 
+Possible Connections:
+* East:
+  + [Office](#office)
+  + [Bathroom](#bathroom)
+* South:
+  + [Living Room](#living-room)
+  + [Corridor](#corridor)
+
 Item-Pool:
-- Key
-- Backpack
-- Flashlight
+* Key
+* Backpack
+* Flashlight
 
-Note-Pool:
+### Office
 
-**Office** \
 Shape: Corner \
 Items: 0 \
 Notes: 1
 
-Note-Pool:
-- 
+Possible Connections:
+* South:
+  + [Living Room](#living-room)
+  + [Corridor](#corridor)
+* West:
+  + [Bedroom](#bedroom)
+  + [Dining Room](#dining-room)
 
-**Front Yard (Starting Room)** \
-Shape: Dead-End \
-Items: 0 \
-Notes: 0
+### Dining Room
 
-**Dining Room** \
 Shape: Straight \
 Items: 0 \
 Notes: 1-2
 
-Note-Pool:
-- 
+Possible Connections:
+* East:
+  + [Office](#office)
+  + [Living Room](#living-room)
+* West:
+  + [Kitchen](#kitchen)
+  + [Corridor](#corridor)
 
-**Basement** \
+### Basement
+
 Shape: Dead-End  \
 Items: 1-2 \
 Notes: 0
 
-Item-Pool:
-- Crowbar
-- Flashlight
-- Key
-- Backpack
-- Knife
+Possible Connections:
+* East:
+  + [Corridor](#corridor)
+  + [Kitchen](#kitchen)
 
-**Living Room** \
+Item-Pool:
+* Crowbar
+* Flashlight
+* Key
+* Backpack
+* Knife
+
+### Living Room
+
 Shape: T-Shaped \
 Items: 1 \
 Notes: 0-1
 
-Item-Pool:
-- Key
-- Knife
-- Lock Pick Set
+Possible Connections:
+* North:
+  + [Bedroom](#bedroom)
+  + [Office](#office)
+  + [Attic](#attic)
+* East:
+  + [Bathroom](#bathroom)
+  + [Corridor](#corridor)
+* West:
+  + [Dining Room](#dining-room)
+  + [Kitchen](#kitchen)
+  + [Corridor](#corridor)
 
-Note-Pool:
+Item-Pool:
+* Key
+* Knife
+* Lock Pick Set
+
+### Corridor
+
+Shape: Cross-Shaped \
+Items: 0 \
+Notes: 0
+
+Possible Connections:
+* North:
+  + [Attic](#attic)
+  + [Kitchen](#kitchen)
+* East:
+  + [Kitchen](#kitchen)
+  + [Living Room](#living-room)
+  + [Bathroom](#bathroom)
+* South:
+  + [Front Yard](#front-yard-starting-room)
+  + [Cellar](#cellar)
+* West:
+  + [Living Room](#living-room)
+  + [Basement](#basement)
