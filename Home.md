@@ -213,7 +213,8 @@ Action <|.. StashAction
 Action <|.. FetchAction
 
 ConditionType -- Condition
-TODO: Finish Diagram
+Furniture *-- Condition
+Collectable *-- Condition
 @enduml
 
 ```
